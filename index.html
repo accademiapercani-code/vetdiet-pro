@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VetDiet Pro">
+  <meta name="description" content="Gestionale dieta casalinga canina — FEDIAF 2024">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>VetDiet Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner" style="display:none">
+  <span>📱 Installa VetDiet Pro sul tuo dispositivo</span>
+  <button onclick="installApp()">Installa</button>
+  <button onclick="document.getElementById('install-banner').style.display='none'" class="close">✕</button>
+</div>
+
+<!-- APP SHELL -->
+<div id="app">
+
+  <!-- SIDEBAR (desktop) / DRAWER (mobile) -->
+  <div id="overlay" onclick="closeSidebar()"></div>
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🐾</span>
+        <div>
+          <div class="logo-title">VetDiet Pro</div>
+          <div class="logo-sub">Dieta casalinga canina</div>
+        </div>
+      </div>
+      <span class="fediaf-pill">FEDIAF 2024</span>
+    </div>
+
+    <div class="nav-section-label">Menu</div>
+    <nav class="nav-links">
+      <a class="nav-item active" data-view="dashboard" onclick="showView('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-view="clienti" onclick="showView('clienti')">
+        <span class="nav-icon">👤</span><span>Clienti</span>
+      </a>
+      <a class="nav-item" data-view="ingredienti" onclick="showView('ingredienti')">
+        <span class="nav-icon">🥩</span><span>Ingredienti</span>
+      </a>
+      <a class="nav-item" data-view="fediaf" onclick="showView('fediaf')">
+        <span class="nav-icon">📋</span><span>Standard FEDIAF</span>
+      </a>
+    </nav>
+
+    <div class="nav-section-label" style="margin-top:8px">Pazienti recenti</div>
+    <div id="sidebar-clients" class="sidebar-clients"></div>
+
+    <div class="sidebar-footer">
+      <button class="btn-sidebar-action" onclick="openModal('modal-cliente')">+ Nuovo cliente</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div id="main">
+    <header id="topbar">
+      <button id="menu-btn" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="5" width="16" height="1.5" rx="1" fill="currentColor"/>
+          <rect x="2" y="9.25" width="16" height="1.5" rx="1" fill="currentColor"/>
+          <rect x="2" y="13.5" width="16" height="1.5" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <div class="topbar-title-wrap">
+        <div id="topbar-title" class="topbar-title">Dashboard</div>
+        <div id="topbar-sub" class="topbar-sub">Panoramica pazienti</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon" onclick="openModal('modal-cliente')" title="Nuovo cliente">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.2"/><path d="M9 5v8M5 9h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="content">
+      <!-- VIEWS injected by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav id="bottom-nav">
+  <button class="bnav-item active" data-view="dashboard" onclick="showView('dashboard')">
+    <span>📊</span><span>Home</span>
+  </button>
+  <button class="bnav-item" data-view="clienti" onclick="showView('clienti')">
+    <span>👤</span><span>Clienti</span>
+  </button>
+  <button class="bnav-item fab" onclick="showView('dashboard');openModal('modal-piano-quick')">
+    <span class="fab-inner">+</span>
+  </button>
+  <button class="bnav-item" data-view="ingredienti" onclick="showView('ingredienti')">
+    <span>🥩</span><span>Alimenti</span>
+  </button>
+  <button class="bnav-item" data-view="fediaf" onclick="showView('fediaf')">
+    <span>📋</span><span>FEDIAF</span>
+  </button>
+</nav>
+
+<!-- MODALS -->
+<div id="modal-backdrop" onclick="closeTopModal()"></div>
+<div id="modals-container"></div>
+
+<script src="data.js"></script>
+<script src="fediaf.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+</script>
+</body>
+</html>

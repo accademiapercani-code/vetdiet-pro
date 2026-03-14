@@ -1,0 +1,42 @@
+{
+  "name": "VetDiet Pro — Dieta Casalinga Canina",
+  "short_name": "VetDiet Pro",
+  "description": "Gestionale per piani dietetici casalinghi canini — conforme FEDIAF 2024",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#1a1a1a",
+  "orientation": "any",
+  "lang": "it",
+  "categories": ["medical", "health", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuovo piano",
+      "short_name": "Piano",
+      "description": "Crea un nuovo piano dietetico",
+      "url": "./?action=new-piano",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nuovo cliente",
+      "short_name": "Cliente",
+      "description": "Aggiungi un nuovo paziente",
+      "url": "./?action=new-cliente",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
